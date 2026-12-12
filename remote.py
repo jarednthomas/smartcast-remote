@@ -8,6 +8,7 @@ H = {"AUTH": AUTH, "Content-Type": "application/json"}
 S = requests.Session()
 S.verify = False
 
+## Keys
 KEYS = {
     "UP": (3, 8), "DOWN": (3, 0), "LEFT": (3, 1), "RIGHT": (3, 7), "OK": (3, 2),
     "BACK": (4, 0), "HOME": (4, 15), "MENU": (4, 8), "INFO": (4, 6), "EXIT": (9, 0),
@@ -18,18 +19,21 @@ KEYS = {
 KEYS.update({str(n): (6, n) for n in range(10)})
 KEYS.update({"-": (6, 10), "CC": (4, 4), "PREV": (8, 2)})
 
+## Apps
 APPS = {
     "YOUTUBE": {"NAME_SPACE": 5, "APP_ID": "1", "MESSAGE": "None"},
 }
 
 APPS["YOUTUBE 2"] = dict(APPS["YOUTUBE"])
 
+## App Icons
 APP_ICONS = {
     "YOUTUBE": '<svg width="44" height="30" viewBox="0 0 28 20"><rect width="28" height="20" rx="6" fill="#f00"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg>',
 }
 
 APP_ICONS["YOUTUBE 2"] = APP_ICONS["YOUTUBE"]
 
+## Map Keys
 KEYMAP = {"ArrowUp": "UP", "ArrowDown": "DOWN", "ArrowLeft": "LEFT", "ArrowRight": "RIGHT",
           "Enter": "OK", "Backspace": "BACK", "Escape": "HOME", "=": "VOL+", "-": "VOL-",
           "m": "MUTE", " ": "PLAY", "p": "PAUSE", "i": "INFO", "y": "YOUTUBE"}
@@ -144,6 +148,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',stop);
 addEventListener('blur',stop);
 </script>"""
+
 PAGE = (PAGE.replace("__APPS__", json.dumps(list(APPS)))
             .replace("__AICONS__", json.dumps(APP_ICONS))
             .replace("__KEYMAP__", json.dumps(KEYMAP)))
@@ -153,7 +158,7 @@ def log(msg):
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    
+
     def reply(self, body, ctype="text/plain", code=200):
         self.send_response(code); self.send_header("Content-Type", ctype); self.end_headers()
         self.wfile.write(body.encode())
@@ -185,6 +190,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(404); self.end_headers()
 
 if __name__ == "__main__":
+
+    ## Start HTTPServer
     srv = HTTPServer(("0.0.0.0", PORT), Handler)
 
     ## log(f"Remote running on port {PORT}, TV at {TV_IP}. Ctrl+C to stop.")
