@@ -153,23 +153,26 @@ def log(msg):
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
+    
     def reply(self, body, ctype="text/plain", code=200):
         self.send_response(code); self.send_header("Content-Type", ctype); self.end_headers()
         self.wfile.write(body.encode())
+
     def tv(self, name, path, payload):
         t = time.perf_counter()
         try:
             r = S.put(f"https://{TV_IP}:7345{path}", headers=H, timeout=5, json=payload)
             ms = (time.perf_counter() - t) * 1000
-            log(f"{self.client_address[0]:<15} {name:<10} -> TV {r.status_code} ({ms:.0f}ms)")
+            ## log(f"{self.client_address[0]:<15} {name:<10} -> TV {r.status_code} ({ms:.0f}ms)")
             return self.reply(str(r.status_code))
         except requests.RequestException as e:
-            log(f"{self.client_address[0]:<15} {name:<10} -> FAILED: {type(e).__name__}")
+            ## log(f"{self.client_address[0]:<15} {name:<10} -> FAILED: {type(e).__name__}")
             return self.reply("TV unreachable", code=502)
+        
     def do_GET(self):
         p = unquote(self.path)
         if p == "/":
-            log(f"{self.client_address[0]:<15} page loaded")
+            ## log(f"{self.client_address[0]:<15} page loaded")
             return self.reply(PAGE, "text/html")
         if p.startswith("/k/") and p[3:] in KEYS:
             cs, c = KEYS[p[3:]]
@@ -178,12 +181,14 @@ class Handler(BaseHTTPRequestHandler):
         if p.startswith("/a/") and p[3:] in APPS:
             return self.tv(p[3:], "/app/launch", {"VALUE": APPS[p[3:]]})
         if p != "/favicon.ico":
-            log(f"{self.client_address[0]:<15} 404 {p}")
+            ## log(f"{self.client_address[0]:<15} 404 {p}")
         self.send_response(404); self.end_headers()
 
 if __name__ == "__main__":
     srv = HTTPServer(("0.0.0.0", PORT), Handler)
-    log(f"Remote running on port {PORT}, TV at {TV_IP}. Ctrl+C to stop.")
+
+    ## log(f"Remote running on port {PORT}, TV at {TV_IP}. Ctrl+C to stop.")
+
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
