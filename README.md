@@ -2,6 +2,13 @@
 
 A self-hosted web remote for Vizio SmartCast TVs. Runs a small Python server that proxies key presses and app launches to your TV's local SmartCast API, with a mobile-friendly on-screen remote.
 
+The app row is populated from Vizio's app catalog and filtered using launch
+availability data for the configured TV's chipset and firmware. The first
+load requires internet access to Vizio's catalog service; the resulting list
+is cached in memory for six hours. App availability is model- and firmware-
+dependent, and this catalog does not necessarily reflect apps installed on
+the TV.
+
 ## Requirements
 
 - Python 3.10+
