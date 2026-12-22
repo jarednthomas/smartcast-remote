@@ -19,20 +19,16 @@ KEYS.update({str(n): (6, n) for n in range(10)})
 KEYS.update({"-": (6, 10), "CC": (4, 4), "PREV": (8, 2)})
 
 APPS = {
-    "YOUTUBE": {"NAME_SPACE": 5, "APP_ID": "1", "MESSAGE": "None"},
+    "YouTube": {"NAME_SPACE": 5, "APP_ID": "1", "MESSAGE": "None"},
 }
-
-APPS["YOUTUBE 2"] = dict(APPS["YOUTUBE"])
 
 APP_ICONS = {
-    "YOUTUBE": '<svg width="44" height="30" viewBox="0 0 28 20"><rect width="28" height="20" rx="6" fill="#f00"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg>',
+    "YouTube": '<svg width="44" height="30" viewBox="0 0 28 20"><rect width="28" height="20" rx="6" fill="#f00"/><path d="M11 5.5l7.5 4.5-7.5 4.5z" fill="#fff"/></svg>',
 }
-
-APP_ICONS["YOUTUBE 2"] = APP_ICONS["YOUTUBE"]
 
 KEYMAP = {"ArrowUp": "UP", "ArrowDown": "DOWN", "ArrowLeft": "LEFT", "ArrowRight": "RIGHT",
           "Enter": "OK", "Backspace": "BACK", "Escape": "HOME", "=": "VOL+", "-": "VOL-",
-          "m": "MUTE", " ": "PLAY", "p": "PAUSE", "i": "INFO", "y": "YOUTUBE"}
+          "m": "MUTE", " ": "PLAY", "p": "PAUSE", "i": "INFO", "y": "YouTube"}
 KEYMAP.update({str(n): str(n) for n in range(10)})
 
 PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Remote</title>
